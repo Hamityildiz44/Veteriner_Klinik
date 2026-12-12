@@ -23,8 +23,8 @@ public static class VeriBaslatici
                 await rolYoneticisi.CreateAsync(new IdentityRole(rol));
         }
 
-        // 2. Admin Kullanicisi (Arkadasinin ogrenci numarasini buraya yazabilirsin)
-        const string adminEmail = "ogrencinumarasi@sakarya.edu.tr";
+        // 2. Admin Kullanicisi 
+        const string adminEmail = "g231210377@sakarya.edu.tr";
         await KullaniciOlusturAsync(kullaniciYoneticisi, adminEmail, "sau", "Admin");
 
         // 3. Ornek Veteriner ve Uye Kullanicilari
