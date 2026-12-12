@@ -1,8 +1,62 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Veteriner_Klinik.Models.Varliklar
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var hizmetler = ViewBag.Hizmetler as List<Hizmet> ?? new();
+    var veterinerler = ViewBag.Veterinerler as List<Veteriner> ?? new();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-kart p-5 mb-5 shadow">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-3">Minik Dostlarınız İçin Güvenilir Sağlık Takibi</h1>
+            <p class="lead opacity-75 mb-4">
+                Patikent Veteriner Kliniği ile uzman hekimlerimizden kolayca randevu alın,
+                evcil hayvanlarınızın muayene geçmişini ve yaklaşan aşılarını tek ekrandan takip edin.
+            </p>
+            @if (User.IsInRole("Uye"))
+            {
+                <a asp-controller="Uye" asp-action="RandevuAl" class="btn btn-mercan btn-lg px-4">Hemen Randevu Al</a>
+            }
+            else if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-controller="Hesap" asp-action="Kayit" class="btn btn-mercan btn-lg px-4 me-2">Üye Ol ve Başla</a>
+                <a asp-controller="Hesap" asp-action="Giris" class="btn btn-outline-light btn-lg px-4">Giriş Yap</a>
+            }
+        </div>
+    </div>
+</div>
+
+<h3 class="fw-bold mb-3">Hizmetlerimiz</h3>
+<div class="row g-3 mb-5">
+    @foreach (var h in hizmetler)
+    {
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="fw-bold mb-0">@h.Ad</h5>
+                        <span class="badge bg-success-subtle text-success">@h.SureDakika dk</span>
+                    </div>
+                    <p class="text-muted small mb-3">@h.Aciklama</p>
+                    <div class="fw-bold text-success">@h.Ucret.ToString("N2") ₺</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h3 class="fw-bold mb-3">Uzman Hekimlerimiz</h3>
+<div class="row g-3">
+    @foreach (var v in veterinerler)
+    {
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1">@v.AdSoyad</h5>
+                    <div class="text-success small fw-semibold mb-2">@v.UzmanlikAlani</div>
+                    <p class="text-muted small mb-0">@v.Biyografi</p>
+                </div>
+            </div>
+        </div>
+    }
 </div>

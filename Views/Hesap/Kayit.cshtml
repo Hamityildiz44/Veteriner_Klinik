@@ -1,0 +1,35 @@
+﻿@model Veteriner_Klinik.Controllers.KayitModel
+@{
+    ViewData["Title"] = "Üye Ol";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h3 class="fw-bold mb-3">Hayvan Sahibi Kaydı</h3>
+            <form asp-action="Kayit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">E-posta</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Sifre" class="form-label">Şifre</label>
+                    <input asp-for="Sifre" class="form-control" />
+                    <span asp-validation-for="Sifre" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="SifreTekrar" class="form-label">Şifre Tekrar</label>
+                    <input asp-for="SifreTekrar" class="form-control" />
+                    <span asp-validation-for="SifreTekrar" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn btn-mercan w-100">Üye Ol</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

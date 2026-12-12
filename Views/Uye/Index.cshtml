@@ -1,0 +1,80 @@
+﻿@using Veteriner_Klinik.Models.Varliklar
+@model List<EvcilHayvan>
+@{
+    ViewData["Title"] = "Hayvanlarım ve Randevularım";
+    var randevular = ViewBag.Randevular as List<Randevu> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Evcil Hayvanlarım</h3>
+    <div class="d-flex gap-2">
+        <a asp-action="HayvanForm" class="btn btn-outline-success">+ Hayvan Ekle</a>
+        <a asp-action="RandevuAl" class="btn btn-mercan">+ Yeni Randevu Al</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-5">
+    @foreach (var h in Model)
+    {
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                @if (!string.IsNullOrEmpty(h.FotografYolu))
+                {
+                    <img src="@h.FotografYolu" class="card-img-top" style="height:180px; object-fit:cover;" alt="@h.Ad" />
+                }
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1">@h.Ad</h5>
+                    <div class="text-muted small mb-2">@h.Tur • @h.Irk • @h.KiloKg kg</div>
+                    <div class="small text-success mb-3">Aşı Kaydı: @h.AsiKayitlari.Count adet</div>
+                    <div class="d-flex gap-2">
+                        <a asp-action="HayvanDetay" asp-route-id="@h.Id" class="btn btn-sm btn-outline-success">Detay / Aşılar</a>
+                        <a asp-action="HayvanForm" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                        <form asp-action="HayvanSil" asp-route-id="@h.Id" method="post" class="d-inline" onsubmit="return confirm('Silinsin mi?');">
+                            <button class="btn btn-sm btn-outline-danger">Sil</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h4 class="fw-bold mb-3">Randevularım</h4>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Tarih / Saat</th>
+                    <th>Hayvan</th>
+                    <th>Hizmet</th>
+                    <th>Hekim</th>
+                    <th>Durum</th>
+                    <th>Muayene Notu</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in randevular)
+                {
+                    <tr>
+                        <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="fw-semibold">@r.EvcilHayvan?.Ad</td>
+                        <td>@r.Hizmet?.Ad (@r.Ucret.ToString("N0") ₺)</td>
+                        <td>@r.Veteriner?.AdSoyad</td>
+                        <td><span class="badge bg-secondary">@r.Durum</span></td>
+                        <td class="small">@(r.MuayeneNotu ?? "-")</td>
+                        <td>
+                            @if (r.Durum == RandevuDurumu.Bekliyor)
+                            {
+                                <form asp-action="RandevuIptal" asp-route-id="@r.Id" method="post">
+                                    <button class="btn btn-sm btn-outline-danger">İptal Et</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

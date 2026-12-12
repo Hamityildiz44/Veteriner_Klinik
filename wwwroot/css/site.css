@@ -29,3 +29,46 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+:root {
+    --patikent-yesil: #1f6f5c;
+    --patikent-koyu: #154e40;
+    --patikent-krem: #f7f5f0;
+    --patikent-mercan: #e07a5f;
+}
+
+body {
+    background-color: var(--patikent-krem);
+    color: #263238;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.navbar-patikent {
+    background: linear-gradient(135deg, var(--patikent-yesil), var(--patikent-koyu));
+}
+
+.hero-kart {
+    background: linear-gradient(135deg, #1f6f5c 0%, #2b8a72 100%);
+    color: #fff;
+    border-radius: 1rem;
+}
+
+.btn-mercan {
+    background-color: var(--patikent-mercan);
+    border-color: var(--patikent-mercan);
+    color: #fff;
+}
+
+    .btn-mercan:hover {
+        background-color: #cf674c;
+        color: #fff;
+    }
+
+.slot-btn.active {
+    background-color: var(--patikent-yesil) !important;
+    color: #fff !important;
+    border-color: var(--patikent-yesil) !important;
+}
+
+.card {
+    border-radius: 0.85rem;
+}

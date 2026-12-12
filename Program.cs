@@ -26,6 +26,11 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IKlinikServisi, KlinikServisi>();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Hesap/Giris";
+    options.AccessDeniedPath = "/Hesap/ErisimReddedildi";
+});
 var app = builder.Build();
 await VeriBaslatici.BaslatAsync(app.Services);
 

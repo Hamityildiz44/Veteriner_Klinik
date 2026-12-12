@@ -1,0 +1,82 @@
+﻿@using Veteriner_Klinik.Models.Varliklar
+@{
+    ViewData["Title"] = "Randevu Al";
+    var hizmetler = ViewBag.Hizmetler as List<Hizmet> ?? new();
+}
+
+<h3 class="fw-bold mb-3">Yeni Randevu Oluştur</h3>
+<form asp-action="RandevuAl" method="post" class="card p-4 shadow-sm border-0 col-lg-8">
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Evcil Hayvan</label>
+            <select name="evcilHayvanId" asp-items="ViewBag.Hayvanlar" class="form-select" required></select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Hizmet</label>
+            <select id="hizmetSecim" name="hizmetId" class="form-select" required>
+                <option value="">Seçiniz...</option>
+                @foreach (var h in hizmetler)
+                {
+                    <option value="@h.Id">@h.Ad (@h.SureDakika dk - @h.Ucret.ToString("N0") ₺)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Tarih</label>
+            <input id="tarihSecim" type="date" value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Uygun Hekim ve Saatler</label>
+        <div id="slotAlani" class="d-flex flex-wrap gap-2 p-3 bg-light rounded">
+            <span class="text-muted small">Hizmet ve tarih seçtiğinizde uygun saatler burada listelenir.</span>
+        </div>
+        <input type="hidden" id="seciliVeterinerId" name="veterinerId" required />
+        <input type="hidden" id="seciliTarihSaat" name="tarihSaat" required />
+    </div>
+
+    <button type="submit" id="randevuGonderBtn" class="btn btn-mercan" disabled>Randevu Talebi Oluştur</button>
+</form>
+
+@section Scripts {
+    <script>
+        function saatleriYukle() {
+            const hizmetId = $('#hizmetSecim').val();
+            const tarih = $('#tarihSecim').val();
+            $('#seciliVeterinerId').val('');
+            $('#seciliTarihSaat').val('');
+            $('#randevuGonderBtn').prop('disabled', true);
+
+            if (!hizmetId || !tarih) return;
+
+            $('#slotAlani').html('<span class="text-muted small">Uygun saatler kontrol ediliyor...</span>');
+
+            $.getJSON('/Uye/UygunSaatler', { hizmetId, tarih }, function (veriler) {
+                if (!veriler || veriler.length === 0) {
+                    $('#slotAlani').html('<span class="text-danger small">Seçilen gün için uygun saat bulunamadı.</span>');
+                    return;
+                }
+
+                let html = '';
+                veriler.forEach(s => {
+                    html += `<button type="button" class="btn btn-outline-success btn-sm slot-btn"
+                                data-vet="${s.veterinerId}" data-ts="${s.tarihSaatIso}">
+                                <strong>${s.saat}</strong> · ${s.veterinerAdSoyad}
+                             </button>`;
+                });
+                $('#slotAlani').html(html);
+            });
+        }
+
+        $('#hizmetSecim, #tarihSecim').on('change', saatleriYukle);
+
+        $(document).on('click', '.slot-btn', function () {
+            $('.slot-btn').removeClass('active');
+            $(this).addClass('active');
+            $('#seciliVeterinerId').val($(this).data('vet'));
+            $('#seciliTarihSaat').val($(this).data('ts'));
+            $('#randevuGonderBtn').prop('disabled', false);
+        });
+    </script>
+}
