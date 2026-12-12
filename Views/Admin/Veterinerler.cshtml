@@ -1,0 +1,39 @@
+﻿@model List<Veteriner_Klinik.Models.Varliklar.Veteriner>
+@{
+    ViewData["Title"] = "Veteriner Hekimler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold">Veteriner Hekimler</h3>
+    <a asp-action="VeterinerForm" class="btn btn-success">+ Yeni Veteriner</a>
+</div>
+
+<table class="table table-bordered bg-white shadow-sm align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Uzmanlık</th>
+            <th>Klinik</th>
+            <th>Verdiği Hizmetler</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td class="fw-semibold">@v.AdSoyad</td>
+                <td>@v.UzmanlikAlani</td>
+                <td>@v.Klinik?.Ad</td>
+                <td>@string.Join(", ", v.VeterinerHizmetler.Select(vh => vh.Hizmet?.Ad))</td>
+                <td>
+                    <a asp-action="Musaitlikler" asp-route-veterinerId="@v.Id" class="btn btn-sm btn-outline-success">Saatler</a>
+                    <a asp-action="VeterinerForm" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    <form asp-action="VeterinerSil" asp-route-id="@v.Id" method="post" class="d-inline" onsubmit="return confirm('Silmek istediğinize emin misiniz?');">
+                        <button class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

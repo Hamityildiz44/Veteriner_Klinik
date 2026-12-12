@@ -1,0 +1,64 @@
+﻿@model List<Veteriner_Klinik.Models.Varliklar.VeterinerMusaitlik>
+@{
+    ViewData["Title"] = "Müsaitlik Saatleri";
+}
+
+<h3 class="fw-bold mb-3">Veteriner Müsaitlik Saatleri</h3>
+
+<form asp-action="MusaitlikEkle" method="post" class="card p-3 shadow-sm border-0 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small">Veteriner</label>
+            <select name="VeterinerId" asp-items="ViewBag.Veterinerler" class="form-select"></select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Gün</label>
+            <select name="Gun" class="form-select">
+                <option value="Monday">Pazartesi</option>
+                <option value="Tuesday">Salı</option>
+                <option value="Wednesday">Çarşamba</option>
+                <option value="Thursday">Perşembe</option>
+                <option value="Friday">Cuma</option>
+                <option value="Saturday">Cumartesi</option>
+                <option value="Sunday">Pazar</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Başlangıç</label>
+            <input name="BaslangicSaati" type="time" value="09:00" class="form-control" required />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Bitiş</label>
+            <input name="BitisSaati" type="time" value="18:00" class="form-control" required />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">+ Ekle</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered bg-white shadow-sm align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Veteriner</th>
+            <th>Gün</th>
+            <th>Saat Aralığı</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Veteriner?.AdSoyad</td>
+                <td>@m.Gun</td>
+                <td>@m.BaslangicSaati.ToString(@"hh\:mm") - @m.BitisSaati.ToString(@"hh\:mm")</td>
+                <td>
+                    <form asp-action="MusaitlikSil" asp-route-id="@m.Id" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

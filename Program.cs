@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Veteriner_Klinik.Data;
+using Veteriner_Klinik.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +25,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddScoped<IKlinikServisi, KlinikServisi>();
 var app = builder.Build();
 await VeriBaslatici.BaslatAsync(app.Services);
 

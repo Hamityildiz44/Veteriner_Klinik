@@ -1,0 +1,49 @@
+﻿@using Veteriner_Klinik.Models.Varliklar
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Tüm Randevular";
+}
+
+<h3 class="fw-bold mb-3">Tüm Randevular</h3>
+
+<table class="table table-bordered bg-white shadow-sm align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Tarih</th>
+            <th>Evcil Hayvan</th>
+            <th>Hizmet</th>
+            <th>Veteriner</th>
+            <th>Ücret</th>
+            <th>Durum</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@r.EvcilHayvan?.Ad</td>
+                <td>@r.Hizmet?.Ad (@r.SureDakika dk)</td>
+                <td>@r.Veteriner?.AdSoyad</td>
+                <td>@r.Ucret.ToString("N2") ₺</td>
+                <td><span class="badge bg-info text-dark">@r.Durum</span></td>
+                <td>
+                    @if (r.Durum == RandevuDurumu.Bekliyor)
+                    {
+                        <form asp-action="RandevuDurumGuncelle" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <input type="hidden" name="durum" value="@RandevuDurumu.Onaylandi" />
+                            <button class="btn btn-sm btn-success">Onayla</button>
+                        </form>
+                        <form asp-action="RandevuDurumGuncelle" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <input type="hidden" name="durum" value="@RandevuDurumu.Reddedildi" />
+                            <button class="btn btn-sm btn-danger">Reddet</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

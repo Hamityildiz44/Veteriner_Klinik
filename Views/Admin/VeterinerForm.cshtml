@@ -1,0 +1,62 @@
+﻿@model Veteriner_Klinik.Models.Varliklar.Veteriner
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Veteriner Ekle" : "Veteriner Düzenle";
+    var tumHizmetler = ViewBag.TumHizmetler as List<Veteriner_Klinik.Models.Varliklar.Hizmet> ?? new();
+    var secililer = ViewBag.SeciliHizmetIds as List<int> ?? new();
+}
+
+<h3 class="fw-bold mb-3">@ViewData["Title"]</h3>
+<form asp-action="VeterinerForm" method="post" class="card p-4 shadow-sm border-0 col-md-7">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="KullaniciId" />
+    <div class="mb-3">
+        <label asp-for="KlinikId" class="form-label">Klinik</label>
+        <select asp-for="KlinikId" asp-items="ViewBag.Klinikler" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AdSoyad" class="form-label">Ad Soyad</label>
+        <input asp-for="AdSoyad" class="form-control" />
+        <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="UzmanlikAlani" class="form-label">Uzmanlık Alanı</label>
+        <input asp-for="UzmanlikAlani" class="form-control" />
+        <span asp-validation-for="UzmanlikAlani" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Telefon" class="form-label">Telefon</label>
+        <input asp-for="Telefon" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Verebildiği Hizmetler</label>
+        <div class="d-flex flex-wrap gap-3">
+            @foreach (var h in tumHizmetler)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="secilenHizmetler" value="@h.Id" id="h_@h.Id" @(secililer.Contains(h.Id) ? "checked" : "") />
+                    <label class="form-check-label" for="h_@h.Id">@h.Ad</label>
+                </div>
+            }
+        </div>
+    </div>
+    @if (Model.Id == 0)
+    {
+        <div class="row mb-3 bg-light p-3 rounded">
+            <div class="small text-muted mb-2">İsteğe bağlı: Hekim paneli için giriş hesabı</div>
+            <div class="col">
+                <input name="hesapEmail" type="email" class="form-control" placeholder="E-posta (ör. dr@patikent.com)" />
+            </div>
+            <div class="col">
+                <input name="hesapSifre" type="text" class="form-control" placeholder="Şifre (ör. sau)" />
+            </div>
+        </div>
+    }
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Kaydet</button>
+        <a asp-action="Veterinerler" class="btn btn-secondary">İptal</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

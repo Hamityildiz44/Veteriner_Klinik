@@ -1,0 +1,38 @@
+﻿@model List<Veteriner_Klinik.Models.Varliklar.Hizmet>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold">Hizmetler</h3>
+    <a asp-action="HizmetForm" class="btn btn-success">+ Yeni Hizmet</a>
+</div>
+
+<table class="table table-bordered bg-white shadow-sm align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Klinik</th>
+            <th>Hizmet Adı</th>
+            <th>Süre (dk)</th>
+            <th>Ücret (₺)</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>@h.Klinik?.Ad</td>
+                <td class="fw-semibold">@h.Ad</td>
+                <td>@h.SureDakika dk</td>
+                <td>@h.Ucret.ToString("N2") ₺</td>
+                <td>
+                    <a asp-action="HizmetForm" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    <form asp-action="HizmetSil" asp-route-id="@h.Id" method="post" class="d-inline" onsubmit="return confirm('Silmek istediğinize emin misiniz?');">
+                        <button class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
