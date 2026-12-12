@@ -1,3 +1,7 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using Veteriner_Klinik.Mcp;
+using Veteriner_Klinik.Security;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Veteriner_Klinik.Data;
@@ -26,6 +30,14 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IKlinikServisi, KlinikServisi>();
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, McpBasicAuthHandler>("McpBasic", null);
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithTools<KlinikMcpAraclari>();
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Hesap/Giris";
@@ -59,5 +71,10 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
     .WithStaticAssets();
+app.MapMcp("/mcp")
+    .RequireAuthorization(new AuthorizeAttribute
+    {
+        AuthenticationSchemes = "Identity.Application,McpBasic"
+    });
 
 app.Run();
